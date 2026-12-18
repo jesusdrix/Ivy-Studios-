@@ -1,0 +1,179 @@
+/*
+  This file is CSS: it controls how the HTML LOOKS.
+  Every rule has the same shape:
+
+     selector { property: value; }
+
+  Example:  h1 { color: green; }
+  "h1" picks every <h1> tag; "color: green" turns its text green.
+  A selector starting with a dot, like .button, picks elements with class="button".
+*/
+
+/* ---------- Colors and fonts in one place ----------
+   These are "variables". Change --accent once and every
+   button, link and price on the site changes with it. Try it! */
+:root {
+  --accent: #3f6b4e;        /* ivy green */
+  --text: #1d1d1b;          /* near-black */
+  --muted: #6b6b66;         /* grey for secondary text */
+  --background: #ffffff;
+  --tint: #f4f6f2;          /* very light green-grey for alternate sections */
+  --heading-font: "Cormorant Garamond", Georgia, serif;
+  --body-font: "Inter", Arial, sans-serif;
+}
+
+/* ---------- Basics ---------- */
+* { box-sizing: border-box; }          /* makes sizes easier to reason about */
+
+html { scroll-behavior: smooth; }      /* menu links glide instead of jumping */
+
+body {
+  margin: 0;
+  font-family: var(--body-font);
+  color: var(--text);
+  background: var(--background);
+  line-height: 1.6;
+}
+
+h1, h2, h3 {
+  font-family: var(--heading-font);
+  font-weight: 600;
+  line-height: 1.15;
+  margin: 0 0 0.5em;
+}
+h2 { font-size: 2.5rem; text-align: center; }
+h3 { font-size: 1.6rem; }
+
+a { color: var(--accent); }
+
+img { display: block; max-width: 100%; }
+
+/* ---------- 1. Header ----------
+   "display: flex" lines children up in a row.
+   "justify-content: space-between" pushes the logo left and the menu right. */
+.site-header {
+  position: sticky;   /* stays at the top while you scroll */
+  top: 0;
+  z-index: 10;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 5%;
+  background: rgba(255, 255, 255, 0.92);
+  border-bottom: 1px solid #eee;
+}
+.logo {
+  font-family: var(--heading-font);
+  font-size: 1.6rem;
+  font-weight: 600;
+  color: var(--text);
+  text-decoration: none;
+}
+nav a {
+  margin-left: 1.5rem;
+  color: var(--text);
+  text-decoration: none;
+  font-size: 0.95rem;
+}
+nav a:hover { color: var(--accent); }   /* ":hover" = when the mouse is over it */
+
+/* ---------- 2. Hero ----------
+   The big photo is a background image with a dark gradient on top
+   so the white text stays readable. */
+.hero {
+  min-height: 85vh;   /* vh = % of the screen height, so 85% of the screen */
+  display: flex;
+  align-items: flex-end;
+  padding: 0 5% 8vh;
+  background:
+    linear-gradient(to top, rgba(0,0,0,0.55), rgba(0,0,0,0.05)),
+    url("https://picsum.photos/id/1015/1800/1100") center / cover;
+  color: white;
+}
+.hero h1 { font-size: clamp(2.6rem, 6vw, 4.5rem); max-width: 14ch; }
+.hero p { font-size: 1.15rem; max-width: 36ch; margin-bottom: 1.5rem; }
+
+/* ---------- Buttons ---------- */
+.button {
+  display: inline-block;
+  padding: 0.8rem 1.6rem;
+  background: var(--accent);
+  color: white;
+  text-decoration: none;
+  border-radius: 999px;   /* very round corners = pill shape */
+  font-weight: 500;
+  transition: opacity 0.2s;
+}
+.button:hover { opacity: 0.85; }
+
+/* ---------- Sections ---------- */
+.section { padding: 5rem 5%; }
+.section-tinted { background: var(--tint); }
+
+/* ---------- 3. Gallery ----------
+   "display: grid" makes a grid. This line says:
+   "make as many columns as fit, each at least 260px wide". */
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1rem;
+  max-width: 1200px;
+  margin: 2rem auto 0;
+}
+.gallery img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;          /* crop to fill the box without stretching */
+  border-radius: 4px;
+  transition: transform 0.3s;
+}
+.gallery img:hover { transform: scale(1.02); }
+
+/* ---------- 4. Services ---------- */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1.5rem;
+  max-width: 1000px;
+  margin: 2rem auto 0;
+}
+.card {
+  background: white;
+  padding: 2rem;
+  border-radius: 8px;
+}
+.card p { color: var(--muted); }
+.price { font-weight: 500; color: var(--accent) !important; }
+
+/* ---------- 5. About ---------- */
+.about {
+  display: grid;
+  grid-template-columns: 1fr 1.3fr;
+  gap: 3rem;
+  align-items: center;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+.about img { border-radius: 8px; }
+.about h2 { text-align: left; }
+
+/* ---------- 6. Contact ---------- */
+.contact { text-align: center; }
+.contact .small { color: var(--muted); font-size: 0.9rem; margin-top: 1rem; }
+
+/* ---------- 7. Footer ---------- */
+footer {
+  text-align: center;
+  padding: 2rem;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+/* ---------- Phones ----------
+   Rules inside this block only apply when the screen is 700px wide or less. */
+@media (max-width: 700px) {
+  nav a { margin-left: 0.9rem; font-size: 0.85rem; }
+  .about { grid-template-columns: 1fr; }   /* stack photo above text */
+  .about h2 { text-align: center; }
+  h2 { font-size: 2rem; }
+}

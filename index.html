@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<!--
+  Welcome to your first website!
+  This file is HTML: it describes WHAT is on the page (headings, photos, buttons).
+  The look (colors, fonts, layout) lives in style.css.
+
+  HTML is made of "tags" that wrap content, like this:
+     <h1>Ivy Studios</h1>
+  <h1> opens the tag, </h1> closes it. Everything in between is the content.
+  Lines like this one, between <!-- and -->, are comments. The browser ignores them.
+-->
+<html lang="en">
+<head>
+  <!-- The <head> holds settings the visitor doesn't see directly. -->
+  <meta charset="UTF-8">
+  <!-- This line makes the site resize properly on phones. -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- The text shown on the browser tab. -->
+  <title>Ivy Studios | Photography</title>
+  <!-- Load two free fonts from Google Fonts. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+  <!-- Connect our stylesheet. Without this line the page would be plain black text. -->
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <!-- 1. HEADER: business name and menu.
+       Each menu link points to an "id" further down the page, e.g. href="#work"
+       jumps to the section that has id="work". -->
+  <header class="site-header">
+    <a href="#top" class="logo">Ivy Studios</a>
+    <nav>
+      <a href="#work">Work</a>
+      <a href="#services">Services</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <!-- 2. HERO: one big photo with a tagline.
+         The photo itself is set as a background in style.css (look for .hero). -->
+    <section class="hero">
+      <div class="hero-text">
+        <h1>Portraits that feel like you.</h1>
+        <p>Natural-light photography for people, moments and small brands.</p>
+        <a href="#contact" class="button">Book a session</a>
+      </div>
+    </section>
+
+    <!-- 3. GALLERY: a grid of photos.
+         <img> shows an image. "src" is where the image comes from,
+         and "alt" describes it for screen readers and if the image fails to load.
+         These are placeholder photos from picsum.photos. Later you'll replace
+         each src with your own file, e.g. src="images/wedding-1.jpg". -->
+    <section id="work" class="section">
+      <h2>Selected Work</h2>
+      <div class="gallery">
+        <img src="https://picsum.photos/id/64/800/1000" alt="Portrait of a woman outdoors">
+        <img src="https://picsum.photos/id/1011/800/1000" alt="Person in a boat on a lake">
+        <img src="https://picsum.photos/id/1027/800/1000" alt="Portrait in soft light">
+        <img src="https://picsum.photos/id/1035/800/1000" alt="Waterfall landscape">
+        <img src="https://picsum.photos/id/1062/800/1000" alt="Dog wrapped in a blanket">
+        <img src="https://picsum.photos/id/1074/800/1000" alt="Lioness close-up">
+        <img src="https://picsum.photos/id/177/800/1000" alt="Silhouette at sunset">
+        <img src="https://picsum.photos/id/292/800/1000" alt="Food styled on a table">
+        <img src="https://picsum.photos/id/342/800/1000" alt="City street scene">
+      </div>
+    </section>
+
+    <!-- 4. SERVICES: three cards.
+         Notice each card has the same structure. Copy-paste one <div class="card">
+         block to add a fourth service. -->
+    <section id="services" class="section section-tinted">
+      <h2>Services</h2>
+      <div class="cards">
+        <div class="card">
+          <h3>Portraits</h3>
+          <p>Individuals, couples and families, on location or in studio.</p>
+          <p class="price">From $200</p>
+        </div>
+        <div class="card">
+          <h3>Events</h3>
+          <p>Birthdays, engagements and celebrations, captured candidly.</p>
+          <p class="price">From $450</p>
+        </div>
+        <div class="card">
+          <h3>Products</h3>
+          <p>Clean, bright images for shops, menus and social media.</p>
+          <p class="price">From $300</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. ABOUT: a photo and a short bio. -->
+    <section id="about" class="section about">
+      <img src="https://picsum.photos/id/1005/600/700" alt="The photographer behind Ivy Studios">
+      <div>
+        <h2>About</h2>
+        <p>Hi, I'm the photographer behind Ivy Studios. I love natural light,
+           honest expressions and photos that still feel right years later.</p>
+        <p>Based in California and available for travel.</p>
+      </div>
+    </section>
+
+    <!-- 6. CONTACT: "mailto:" links open the visitor's email app. -->
+    <section id="contact" class="section section-tinted contact">
+      <h2>Let's work together</h2>
+      <p>Tell me what you have in mind and I'll get back to you within two days.</p>
+      <a href="mailto:hello@ivystudios.com" class="button">Email me</a>
+      <p class="small">or find me on <a href="https://instagram.com">Instagram</a></p>
+    </section>
+  </main>
+
+  <!-- 7. FOOTER. &copy; is a code for the © symbol. -->
+  <footer>
+    <p>&copy; 2026 Ivy Studios</p>
+  </footer>
+</body>
+</html>
